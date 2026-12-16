@@ -241,7 +241,7 @@ button{font:inherit;cursor:pointer}
 @keyframes rt{50%{transform:rotate(-90deg)}}
 @media (orientation:portrait){#rot.need{display:grid}}
 
-/* === Rita's UI skin === */
+/* === UI skin === */
 .card{border:0 solid transparent;border-image:url(assets/ui_frame.webp) 90 fill/34px;background:none;box-shadow:none;filter:drop-shadow(0 8px 14px #0005);padding:16px 20px}
 .card h2{display:inline-block;justify-self:center;background:url(assets/ui_banner_green.webp) center/100% 100% no-repeat;color:#fff;text-shadow:0 2px 0 #3d7a1c;padding:7px 26px 5px;margin:0 auto 4px}
 .btn{border:0 solid transparent;border-image:url(assets/ui_pill_green.webp) 70 fill/18px;background:none!important;box-shadow:none!important;text-shadow:0 1px 0 #3d7a1c;padding:8px 18px;border-radius:0}
@@ -740,10 +740,10 @@ const FOG=[];let fogA=S.bridge?0:1;
  for(let i=0;i<60;i++){const a=r()*7,m=Math.sqrt(r())*1.05,x=PX+Math.cos(a)*PRX*m,z=PZ+Math.sin(a)*PRY*m,w=300+r()*160;
   const mt=new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false,depthWrite:false,color:0xf2f6f8});const s=new THREE.Sprite(mt);s.center.set(.5,.35);s.scale.set(w,w*.62,1);s.position.set(x,10,z);s.renderOrder=6000+z;scene.add(s);FOG.push({s,x,z,ph:r()*7,sp:.6+r()*.8})}})();
 function fogTick(t,dt){if(S.bridge&&fogA>0)fogA=Math.max(0,fogA-dt/3.5);for(const f of FOG){f.s.visible=fogA>0;if(!fogA)continue;f.s.position.x=f.x+Math.sin(t/9000*f.sp+f.ph)*35;f.s.material.opacity=fogA*(.42+.55*(.5+.5*Math.sin(t/5200*f.sp+f.ph*1.7)))}}
-/* ---- Dragon's stone island (Rita's painting), hidden in clouds ---- */
+/* ---- Dragon's stone island (island art), hidden in clouds ---- */
 (function(){const t=new THREE.TextureLoader().load('assets/n_dragon_isle.webp');t.colorSpace=THREE.SRGBColorSpace;const k=DRX*2.1/1420;
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false}));s.center.set(750/1536,1-560/1024);s.scale.set(1536*k,1024*k,1);s.position.set(DX,0,DZ);s.renderOrder=3;scene.add(s)})();
-/* ---- Flower island (Rita's painting), bridge from Plum island, closed for now ---- */
+/* ---- Flower island (island art), bridge from Plum island, closed for now ---- */
 (function(){const t=new THREE.TextureLoader().load('assets/n_flower_isle.webp');t.colorSpace=THREE.SRGBColorSpace;const k=FRX*2/1357;
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false}));s.center.set(745/1482,1-640/1202);s.scale.set(1482*k,1202*k,1);s.position.set(FX,0,FZ);s.renderOrder=3;scene.add(s);
  const GX=FX-201,GZ=FZ+150,an=Math.atan2(GZ-PZ,GX-PX);let r=0;while(insideP(PX+Math.cos(an)*r,PZ+Math.sin(an)*r,.9))r+=4;
