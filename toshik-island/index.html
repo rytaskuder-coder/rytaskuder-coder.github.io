@@ -95,7 +95,7 @@ button{font:inherit;cursor:pointer}
 #toast.on{opacity:1}
 #tut{position:fixed;left:50%;top:max(54px,calc(env(safe-area-inset-top) + 46px));transform:translateX(-50%);width:min(440px,56%);background:#fffaf0;border:3px solid #f0a234;border-radius:16px;box-shadow:0 4px 0 #c98a2a,0 10px 24px #0004;padding:8px 12px;z-index:4;display:none;text-align:center;font-size:14px;font-weight:700}
 #tut.on{display:block}
-#tut.low{top:auto;bottom:max(80px,calc(env(safe-area-inset-bottom) + 74px))}
+#tut.low{top:auto;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));left:max(150px,24%);transform:none;width:min(380px,40%);font-size:13px}
 #tut .tb{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:4px}
 #tut .ghost{font-size:11px;min-height:24px}
 .tarw{position:absolute;left:50%;width:0;height:0;pointer-events:none;z-index:5}
@@ -105,6 +105,7 @@ button{font:inherit;cursor:pointer}
 @keyframes tb{to{transform:translateY(8px)}}
 
 #en,#quest,#bag{position:relative}
+.tblink{animation:tbl .9s ease-in-out infinite}@keyframes tbl{50%{filter:brightness(1.3) drop-shadow(0 0 10px #ffcf3a) drop-shadow(0 0 4px #fff3)}}
 
 #pc.prod{display:block;width:fit-content;min-width:min(520px,97%);max-width:97%;border:0;border-image:none;background:url(assets/ui_frame2.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 14px #0006);padding:16px 30px 16px;position:relative;text-align:center}
 #pc.prod .ph{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 0 6px}
@@ -1111,7 +1112,7 @@ function openPrivacy(){
  $('#privacyclose').onclick=closePanel;$('#panel').classList.add('on');fitCard();
 }
 let rs=0;
-$('#menu').onclick=()=>{rs=0;S.panel='menu';$('#panel').classList.add('on');lastPanel='';setTimeout(fitCard,0);$('#pc').innerHTML=`<img class="pic" src="assets/b_home.webp" alt=""><h2>Остров Тошика</h2><p>Версия 0.65 · уровень ${L2()?2:1} · прогресс сохраняется на этом устройстве</p><p>Двигай карту пальцем, приближай двумя пальцами. Подольше нажми на здание, грядку или украшение — его можно передвинуть</p><div><button class="btn" id="cls">Продолжить</button></div><div><button class="btn alt" id="flip">Перевернуть экран</button></div><div><button class="btn" id="tutagain">Пройти обучение заново</button></div><div><button class="btn" id="privacy">Политика конфиденциальности</button></div><div><button class="btn ghost" id="rst">Начать заново</button></div><h2 style="margin-top:8px">Настройки</h2><div class="setx">${[['en','🇬🇧 English'],['lt','🇱🇹 Lietuvių'],['pl','🇵🇱 Polski'],['ru','🇷🇺 Русский']].map(([k,n])=>`<button class="btn lg ${(LANG||'ru')==k?'on':''}" data-lang="${k}">${n}</button>`).join('')}</div><div class="setx">${[['m','🎵 Музыка'],['t','👆 Звук нажатия']].map(([k,n])=>`<button class="btn ${SND[k]?'':'off'}" data-snd="${k}">${n}: ${SND[k]?'вкл':'выкл'}</button>`).join('')}</div>`;
+$('#menu').onclick=()=>{rs=0;S.panel='menu';$('#panel').classList.add('on');lastPanel='';setTimeout(fitCard,0);$('#pc').innerHTML=`<img class="pic" src="assets/b_home.webp" alt=""><h2>Остров Тошика</h2><p>Версия 0.66 · уровень ${L2()?2:1} · прогресс сохраняется на этом устройстве</p><p>Двигай карту пальцем, приближай двумя пальцами. Подольше нажми на здание, грядку или украшение — его можно передвинуть</p><div><button class="btn" id="cls">Продолжить</button></div><div><button class="btn alt" id="flip">Перевернуть экран</button></div><div><button class="btn" id="tutagain">Пройти обучение заново</button></div><div><button class="btn" id="privacy">Политика конфиденциальности</button></div><div><button class="btn ghost" id="rst">Начать заново</button></div><h2 style="margin-top:8px">Настройки</h2><div class="setx">${[['en','🇬🇧 English'],['lt','🇱🇹 Lietuvių'],['pl','🇵🇱 Polski'],['ru','🇷🇺 Русский']].map(([k,n])=>`<button class="btn lg ${(LANG||'ru')==k?'on':''}" data-lang="${k}">${n}</button>`).join('')}</div><div class="setx">${[['m','🎵 Музыка'],['t','👆 Звук нажатия']].map(([k,n])=>`<button class="btn ${SND[k]?'':'off'}" data-snd="${k}">${n}: ${SND[k]?'вкл':'выкл'}</button>`).join('')}</div>`;
  $('#pc').querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==(LANG||'ru'))setLang(b.dataset.lang)});$('#pc').querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>{const k=b.dataset.snd;SND[k]=SND[k]?0:1;sndSave();b.classList.toggle('off',!SND[k]);b.textContent=b.textContent.replace(/:.*$/,': '+(SND[k]?'вкл':'выкл'));sndApply()});
  $('#cls').onclick=closePanel;$('#privacy').onclick=openPrivacy;if($('#tutagain'))$('#tutagain').onclick=()=>{closePanel();S.tut=0;tutStart()};$('#flip').onclick=()=>{closePanel();if(ROT())setRD(-RD);else toast('Экран уже повёрнут телефоном')};$('#rst').onclick=e=>{if(!rs){rs=1;e.target.textContent='Нажми ещё раз — всё сотрётся';return}S=fresh();Object.assign(T,{x:0,y:-10,path:null,task:null,busy:null});save();location.reload()}};
 $('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();await screen.orientation?.lock?.('landscape')}}catch(e){toast('Полный экран здесь недоступен')}};
@@ -1490,16 +1491,19 @@ const TUT=[
  {t:'Вот и всё! Выполняй задания по порядку. Не знаешь, что делать? Нажми на задание, а потом на подсказку.',btn:'Понятно!'}];
 let tutShown=-1;
 function tutStart(){S.tut=S.tut||0;tutShown=-1;tutCheck()}
-function tutEnd(){S.tut=99;ARW=null;document.querySelectorAll('.tarw').forEach(e=>e.remove());$('#tut').classList.remove('on');save()}
+function tutEnd(){S.tut=99;ARW=null;tutBlink(null);document.querySelectorAll('.tblink').forEach(e=>e.classList.remove('tblink'));document.querySelectorAll('.tarw').forEach(e=>e.remove());$('#tut').classList.remove('on');save()}
 function tutNext(){S.tut++;S.tutG=Object.assign({},S.got);if(S.tut>=TUT.length){tutEnd();toast('Удачи на острове!',2000);return}tutShown=-1;tutCheck();save()}
 function tutCheck(){if(!ready||S.tut==null||S.tut>=99||$('#splash').style.display!='none')return;const st=TUT[S.tut];if(!st){tutEnd();return}
  if(st.done&&st.done()){tutNext();return}
  $('#tut').classList.toggle('on',!S.panel);
  if(tutShown!==S.tut){tutShown=S.tut;$('#tutx').textContent=st.t;$('#tutok').style.display=st.btn?'':'none';$('#tutok').textContent=st.btn||'';
   document.querySelectorAll('.tarw').forEach(e=>e.remove());ARW=null;
-  if(st.el){const a=document.createElement('i');a.className='tarw '+(st.dn?'dn':'up');$(st.el).appendChild(a)}
-  $('#tut').classList.toggle('low',!!st.w);if(st.w){const g=st.w();if(g&&!g.wait){view.manual=1;view.goal=[g.x,g.z-70]}}}
- if(st.w){const g=st.w();if(g&&!g.wait)ARW={x:g.x,z:g.z,h:g.h,until:Infinity}}}
+  document.querySelectorAll('.tblink').forEach(e=>e.classList.remove('tblink'));tutBlink(null);if(st.el){const a=document.createElement('i');a.className='tarw '+(st.dn?'dn':'up');$(st.el).appendChild(a);$(st.el).classList.add('tblink')}
+  $('#tut').classList.toggle('low',!!st.w);if(st.w){const g=st.w();if(g&&!g.wait){view.manual=1;view.goal=[g.x-150,g.z-230]}}}
+ if(st.w){const g=st.w();if(g&&!g.wait){ARW={x:g.x,z:g.z,h:g.h,until:Infinity};tutBlink(g)}else tutBlink(null)}}
+/* tutorial: the object the hint talks about blinks (brighter, golden) */
+let TBL=null;function tutBlink(g){let o=null;if(g){let bd=90;for(const p of pick){if(!p.visible||!p.material||!p.material.color)continue;const d=Math.hypot(p.position.x-g.x,p.position.z-g.z);if(d<bd){bd=d;o=p}}}if(TBL&&TBL!==o)TBL.material.color.setRGB(1,1,1);TBL=o}
+setInterval(()=>{if(!TBL)return;const k=Math.max(0,Math.sin(performance.now()/180));TBL.material.color.setRGB(1+.55*k,1+.45*k,1+.1*k)},50);
 $('#tutok').onclick=()=>{const st=TUT[S.tut];if(st&&st.btn)tutNext()};
 $('#tutskip').onclick=tutEnd;
 function openQuests(){S.panel='quests';lastPanel='';$('#pc').classList.add('bagc');$('#panel').classList.add('on');
