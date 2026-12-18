@@ -863,7 +863,7 @@ const CAPTX=(function(){const c=document.createElement('canvas');c.width=256;c.h
 const RW=250,RK=RW/256;
 const DRAGONS=[
  {pre:'d',cx:DX,cz:DZ,rx:DRX,rz:DRY,land:[DX+190,DZ-250],sp:'fire',top:.34,pw:380,
-  A:{idle:{n:12,ms:140,loop:1,c:[.703,.115],w:300*1.13*384/512,h:300*1.13*384/512},fly:{n:12,ms:100,loop:1,c:[.547,.492],w:300,h:300},fire:{n:12,ms:[180,120,120,100,100,100,180,180,120,100,140,360],loop:0,c:[.417,.121],w:450,h:300},walk:{n:12,ms:100,loop:1,c:[.625,.121],w:300,h:300}}},
+  A:{idle:{n:12,ms:140,loop:1,c:[.703,.115],w:300*1.13*384/512,h:300*1.13*384/512},fly:{n:12,ms:100,loop:1,c:[.547,.492],w:300,h:300},fire:{n:12,ms:[180,120,120,100,100,100,180,180,120,100,140,360],loop:0,c:[.417,.121],w:450,h:300}}},
  {pre:'r',cx:FX,cz:FZ,rx:FRX,rz:FRY,land:[3027,705],sp:'flowers',top:.27,pw:330,
   A:{idle:{n:12,ms:140,loop:1,c:[276/384,44/384],w:RW,h:RW},fly:{n:12,ms:100,loop:1,c:[276/384,44/384],w:RW,h:RW},flowers:{n:12,ms:[180,120,120,100,100,100,180,180,120,100,140,360],loop:0,c:[276/512,44/384],w:341*RK,h:RW}}}];
 for(const D of DRAGONS){D.T={};for(const a in D.A){D.T[a]=[];for(let i=0;i<D.A[a].n;i++)D.T[a].push(tex('assets/'+D.pre+'_'+a+'_'+String(i).padStart(2,'0')+'.webp'))}
